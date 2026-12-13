@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Свідоцтва досягнень 5–9</title>
+<meta name="claude:search" content="Конструктор свідоцтв досягнень для учнів 5–9 класів за примірною формою МОН. Класний керівник задає перелік предметів, вносить семестрові й річні оцінки в таблицю класу, заповнює характеристику особистісного зростання, коментарі вчителів, ДПА і рішення педради, а потім друкує свідоцтва у форматі А5. Схоже на електронний табель успішності.">
+<meta name="description" content="Конструктор свідоцтв досягнень для учнів 5–9 класів: таблиця оцінок класу, усі рубрики примірної форми МОН, друк у форматі А5.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a17);--ink:light-dark(#14201c,#e8f2ee);--mut:light-dark(#56655f,#9fb4ab);--pri:light-dark(#0b6e5a,#5fd0b4);--pri2:light-dark(#e8f5f1,#16302a);--acc:light-dark(#d9480f,#ff9b6a);--line:light-dark(#d5e2dd,#28443c);--card:light-dark(#ffffff,#13231f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Inter,sans-serif;line-height:1.1;margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--pri);background:transparent;color:var(--pri);font-weight:600;cursor:pointer}
+button.main{background:var(--pri);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--card);color:var(--ink);min-height:44px}
+textarea{width:100%;min-height:80px;resize:vertical}
+label{display:grid;gap:4px;font-size:14px;color:var(--mut);font-weight:500}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.note{font-size:13px;color:var(--mut)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--pri);color:#fff;padding:22px 0 18px}
+.top h1{font-size:clamp(24px,4vw,40px);color:#fff}
+.top p{margin:6px 0 0;opacity:.9;max-width:72ch}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px}
+.set label{color:#e2f5ef}
+.set input,.set select{border-color:transparent;background:#fff;color:#14201c}
+.set input::placeholder{color:#8a9a94}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.top button{border-color:#fff;color:#fff}
+.top button.main{background:#fff;color:var(--pri)}
+.imp span{display:inline-flex;align-items:center;min-height:44px;border:1.5px solid #fff;border-radius:10px;padding:8px 16px;font-weight:600;color:#fff;cursor:pointer}
+#status{font-size:13px;opacity:.9}
+.opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px}
+.opts label{display:flex;flex-direction:row;align-items:center;gap:8px;color:#fff;font-size:15px}
+.opts input{width:20px;height:20px;min-height:0;accent-color:#fff}
+</style>
+<header class="top"><div class="wrap">
+  <h1>Свідоцтва досягнень 5–9</h1>
+  <p>Заповнюйте свідоцтва за примірною формою МОН (Рекомендації, наказ № 1427 у редакції наказу № 2072 від 02.12.2026) і друкуйте у форматі А5.</p>
+  <div class="set">
+    <label>Повне найменування закладу освіти<input id="school" placeholder="Назва закладу освіти"></label>
+    <label>Засновник; населений пункт<input id="founder" placeholder="напр. міська рада; м. …"></label>
+    <label>Навчальний рік<input id="year"></label>
+    <label>Клас<input id="cls" placeholder="напр. 7-А"></label>
+    <label>Форма здобуття освіти<input id="eduForm"></label>
+    <label>Класний керівник (Власне ім'я ПРІЗВИЩЕ)<input id="teacher"></label>
+    <label>Керівник закладу (Власне ім'я ПРІЗВИЩЕ)<input id="director"></label>
+    <label>Протокол педради: дата<input id="protoDate" placeholder="__.__.____"></label>
+    <label>Протокол педради: №<input id="protoNum"></label>
+  </div>
+  <div class="opts">
+    <label><input type="checkbox" id="showII">Друкувати рубрику II «Характеристика особистісного зростання»</label>
+    <label><input type="checkbox" id="showIII">Друкувати рубрику III «Інформація про навчальний поступ»</label>
+    <label><input type="checkbox" id="dpa">9 клас: рубрика IV «ДПА»</label>
+  </div>
+  <div class="bar">
+    <button class="main" id="prAll" hidden>Друкувати всі (А5)</button>
+    <button id="prOne" hidden>Друкувати поточного</button>
+    <button id="dlAll">Завантажити файл для друку</button>
+    <button id="backup">Резервна копія</button>
+    <label class="imp"><span>Відновити з копії</span><input type="file" id="restore" accept=".json" hidden></label>
+    <span id="status">Завантаження…</span>
+  </div>
+</div></header>
+
+<style>
+.band{background:var(--pri2);padding:18px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.band h2{font-size:17px;color:var(--pri);margin-bottom:8px}
+.subj{display:grid;gap:6px}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px;align-items:center}
+.srow input{min-height:40px;padding:6px 10px}
+.srow button{min-height:40px;padding:4px 10px}
+.mini{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.add textarea{min-height:92px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:500;display:inline-flex;gap:8px;align-items:center}
+.chip b{font-size:12px;color:var(--mut);font-weight:600}
+.chip.on{border-color:var(--pri);background:var(--pri);color:#fff}.chip.on b{color:#e2f5ef}
+.chip.full b{color:var(--acc)}
+</style>
+<section class="band"><div class="wrap cols">
+  <div>
+    <h2>Предмети класу</h2>
+    <p class="note" style="margin:0 0 8px">Перелік однаковий для всіх учнів класу. Звірте його з навчальним планом вашого закладу.</p>
+    <div class="subj" id="subj"></div>
+    <div class="mini">
+      <button id="addReq">+ обов'язковий</button><button id="addOpt">+ вибірковий</button>
+      <button id="pre56">Типовий 5–6 клас</button><button id="pre79">Типовий 7–9 клас</button>
+    </div>
+  </div>
+  <div class="add">
+    <h2>Учні</h2>
+    <label>Прізвище, власне ім'я, по батькові — кожен учень з нового рядка<textarea id="newNames" placeholder="Наприклад:&#10;Іваненко Марія Петрівна&#10;Петренко Остап Іванович"></textarea></label>
+    <div class="mini"><button class="main" id="addBtn">Додати учнів</button></div>
+  </div>
+</div></section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:20px}
+.tabs button.on{background:var(--pri);color:#fff}
+.tabs select{min-height:44px}
+.grid-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:12px}
+.gt{border-collapse:collapse;font-size:14px}
+.gt th,.gt td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:4px}
+.gt th{background:var(--pri2);font-size:12px;font-weight:600;vertical-align:bottom;max-width:90px;line-height:1.2}
+.gt th:first-child,.gt td:first-child{position:sticky;left:0;background:var(--card);z-index:1;min-width:180px;text-align:left;font-weight:500}
+.gt th:first-child{background:var(--pri2)}
+.gt input{width:54px;min-height:38px;padding:4px;text-align:center}
+.bad{border-color:var(--acc)!important;background:light-dark(#fff1ea,#3a2116)!important}
+</style>
+<section class="wrap">
+  <div class="tabs">
+    <button id="tabStu" class="on">Учень</button>
+    <button id="tabGrid">Таблиця класу</button>
+    <label style="display:flex;flex-direction:row;align-items:center;gap:8px">Таблиця класу показує:<select id="col"><option value="s1">І семестр</option><option value="s2">ІІ семестр</option><option value="y">Річна</option></select></label>
+    <button id="calcY">Розрахувати річні</button>
+  </div>
+  <p class="note" id="calcNote">«Розрахувати річні» заповнює лише порожні річні оцінки: середнє арифметичне семестрових, округлене до цілого. Якщо предмет вивчали один семестр, береться оцінка за нього. Перевірте результат за правилами вашого закладу.</p>
+  <div class="chips" id="chips"></div>
+  <div id="gridView" hidden><div class="grid-wrap" id="grid"></div><p class="note">Оцінки за 12-бальною шкалою. Поле з помаранчевою рамкою містить значення поза межами 1–12: перевірте його, або залиште, якщо заклад має власну шкалу.</p></div>
+</section>
+
+<style>
+.main-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding:20px 16px 48px}
+@media(min-width:1180px){.main-grid{grid-template-columns:minmax(0,1fr) 600px}}
+.ed h3{font-size:17px;margin:26px 0 10px;color:var(--pri)}
+.ehead{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.ehead label{flex:1 1 240px}
+.ehead input{width:100%;font-weight:600}
+.tb{width:100%;border-collapse:collapse;font-size:15px}
+.tb th{font-size:13px;color:var(--mut);text-align:center;padding:8px 4px;border-bottom:2px solid var(--line)}
+.tb th:first-child{text-align:left}
+.tb td{border-bottom:1px solid var(--line);padding:5px 4px;vertical-align:middle}
+.tb td.c{text-align:center;width:72px}
+.tb td.c input{width:58px;text-align:center;min-height:40px;padding:4px}
+.tb tr.h td{background:var(--pri2);font-weight:700;font-size:13px;color:var(--pri);padding:8px}
+.tb input[type=radio]{width:22px;height:22px;min-height:0;accent-color:var(--pri)}
+.tb .pc{min-width:86px}
+.tb textarea{min-height:44px;height:48px;font-size:15px}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.words button{min-height:34px;padding:3px 10px;font-size:13px;font-weight:500;border-radius:999px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;border:1px solid var(--line);font-size:15px;color:var(--ink);font-weight:400;cursor:pointer;margin-bottom:6px}
+.chk input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--pri)}
+.empty{padding:40px 20px;border:2px dashed var(--line);border-radius:16px;text-align:center;color:var(--mut)}
+@media(max-width:600px){.tb .pc{min-width:54px;font-size:11px}}
+</style>
+<main class="wrap main-grid" id="stuView">
+  <div class="ed" id="ed"><div class="empty">Додайте предмети та учнів, щоб почати.</div></div>
+
+<style>
+.pv h2{font-size:17px;color:var(--mut);margin-bottom:10px}
+.paper{background:#fff;color:#000;width:148mm;max-width:100%;padding:9mm;box-shadow:0 6px 30px rgba(10,60,50,.18);border-radius:4px;overflow:hidden}
+@media(min-width:1180px){.pv{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto}}
+</style>
+  <aside class="pv"><h2>Перегляд свідоцтва (А5)</h2><div class="paper" id="paper"></div><p class="note">Під час друку кожне свідоцтво починається з нової сторінки А5. У вікні друку оберіть розмір паперу А5.</p></aside>
+</main>
+
+<style id="certcss">
+.cert{font:9pt/1.25 "PT Serif","Times New Roman",serif;color:#000}
+.cert .ct{text-align:center}
+.cert .ul{border-bottom:1px solid #000;text-align:center;min-height:12pt;font-weight:700}
+.cert .cap{font-size:7pt;font-style:italic;text-align:center;margin:0 0 3pt}
+.cert .ttl{font-size:15pt;font-weight:700;text-align:center;margin:8pt 0 2pt}
+.cert .f{display:flex;gap:6pt;align-items:flex-end;margin-top:6pt}
+.cert .f .ul{flex:1}
+.cert h4{font-size:10pt;margin:10pt 0 4pt}
+.cert table{width:100%;border-collapse:collapse}
+.cert th,.cert td{border:1px solid #000;padding:2pt 3pt;vertical-align:middle}
+.cert th{font-size:7.5pt}
+.cert td.n{width:7mm;text-align:center}
+.cert td.m{width:13mm;text-align:center;font-weight:700}
+.cert td.b{text-align:center;font-size:11pt;width:12mm}
+.cert tr.h td{font-weight:700;font-size:8pt}
+.cert tr{page-break-inside:avoid;break-inside:avoid}
+.cert .fn{font-size:7pt;font-style:italic;margin:3pt 0}
+.cert .sg{display:grid;grid-template-columns:1fr 1fr}
+.cert .sg div{border:1px solid #000;padding:3pt;min-height:30pt;text-align:center;font-size:8pt}
+.cert .sg div+div{border-left:0}
+.cert .sl{display:flex;gap:6pt;margin-top:14pt;font-size:7pt;font-style:italic}
+.cert .sl span{flex:1;border-top:1px solid #000;text-align:center;padding-top:1pt}
+.cert .ch{font-weight:700}
+</style>
+
+<script>
+{
+const LS = 'svidotstva-5-9-v1';
+const inClaude = !!window.claude;
+const COLS = [['s1','І семестр'],['s2','ІІ семестр'],['y','Річна']];
+const PZ = ['Виявляє старанність та сумлінно доводить розпочату справу до завершення','Співпрацює з іншими для досягнення спільного результату','Виявляє відповідальність за прийняті рішення','Робить висновки з власних успіхів та помилок','Дотримується правил та домовленостей','Конструктивно і безпечно виявляє емоції','Виявляє ввічливість та повагу в спілкуванні з однолітками та дорослими','Дбайливо ставиться до власних та спільних речей і простору класу'];
+const PZC = ['у переважній більшості ситуацій','у більшості ситуацій','в окремих ситуаціях','не виявляється','не відстежувалося*'];
+const DEC = ['Переведено на наступний рік навчання','Залишено для повторного здобуття освіти у тому самому класі','Випущено із закладу освіти','Нагороджено Похвальним листом «За високі досягнення у навчанні»'];
+const WORDS = ['самостійно','упевнено','переважно самостійно','у типових ситуаціях','за орієнтиром','за незначної підтримки','потребує значної підтримки','демонструє частково','демонструє гнучко','варто зосередитися на','потребує уваги','потребує додаткової практики','наступним орієнтиром є'];
+const PRE = {
+  p56: [['Українська мова',0],['Українська література',0],['Зарубіжна література',0],['Іноземна мова',0],['Математика',0],['Пізнаємо природу',0],['Географія',0],['Історія',0],['Здоров\'я, безпека та добробут',0],['Технології',0],['Інформатика',0],['Мистецтво',0],['Фізична культура',0]],
+  p79: [['Українська мова',0],['Українська література',0],['Зарубіжна література',0],['Іноземна мова',0],['Алгебра',0],['Геометрія',0],['Біологія',0],['Географія',0],['Фізика',0],['Хімія',0],['Історія України',0],['Всесвітня історія',0],['Здоров\'я, безпека та добробут',0],['Технології',0],['Інформатика',0],['Мистецтво',0],['Фізична культура',0]]
+};
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+
+let S = {settings:{school:'',founder:'',year:'2026/2027',cls:'',eduForm:'очна (денна)',teacher:'',director:'',protoDate:'',protoNum:'',col:'s1',showII:false,showIII:false,dpa:false},subjects:[],students:[]};
+let cur = null, db = null, base = null, view = 'stu';
+
+/* ---------- storage ---------- */
+function lsLoad(){ try{ const v = JSON.parse(localStorage.getItem(LS)); if(v && v.settings){ S = v; S.subjects = S.subjects || []; } }catch(e){} }
+function lsSave(){ try{ localStorage.setItem(LS, JSON.stringify(S)); }catch(e){} }
+function status(t){ $('#status').textContent = t; }
+const timers = {};
+function persist(id, kind, v){
+  lsSave();
+  if(!db || !base) return;
+  clearTimeout(timers[id]);
+  timers[id] = setTimeout(() => {
+    db.doc(base + '/' + id).set({kind, v: JSON.parse(JSON.stringify(v))})
+      .then(() => status('Збережено'), () => status('Не вдалося зберегти в обліковому записі — дані є в цьому браузері'));
+  }, 700);
+}
+const saveSettings = () => persist('settings', 'settings', {settings: S.settings, subjects: S.subjects});
+const saveStudent = st => persist(st.id, 'student', st);
+
+/* ---------- helpers ---------- */
+const req = () => S.subjects.filter(s => !s.opt), opt = () => S.subjects.filter(s => s.opt);
+function gr(st, sid){ st.g = st.g || {}; return st.g[sid] = st.g[sid] || {}; }
+function isBad(v){ v = String(v || '').trim(); return v !== '' && !(/^\d{1,2}$/.test(v) && +v >= 1 && +v <= 12); }
+function progress(st){ const c = S.settings.col; let n = 0; S.subjects.forEach(s => { if(st.g && st.g[s.id] && String(st.g[s.id][c] || '').trim()) n++; }); return [n, S.subjects.length]; }
+
+/* ---------- certificate ---------- */
+function cert(st){
+  const s = S.settings, R = req(), O = opt();
+  const gRow = (sb, i) => { const g = (st.g || {})[sb.id] || {}; return `<tr><td class="n">${i}</td><td>${esc(sb.name)}</td>${COLS.map(([c]) => `<td class="m">${esc(g[c] || '')}</td>`).join('')}</tr>`; };
+  let n = 0;
+  const resRows = `<tr class="h"><td colspan="5">Обов'язкові освітні компоненти</td></tr>${R.map(sb => gRow(sb, ++n)).join('')}`
+    + (O.length ? `<tr class="h"><td colspan="5">Вибіркові освітні компоненти (курси за вибором, факультативи)</td></tr>${O.map(sb => gRow(sb, ++n)).join('')}` : '');
+  let out = `<div class="cert">
+  <div class="ul">${esc(s.school)}</div><p class="cap">(повне найменування закладу освіти)</p>
+  <div class="ul">${esc(s.founder)}</div><p class="cap">(найменування засновника; населений пункт)</p>
+  <div class="ttl">СВІДОЦТВО ДОСЯГНЕНЬ</div>
+  <div class="ct">за <b>${esc(s.year) || '20___ / 20___'}</b> навчальний рік</div>
+  <div class="f">Учень / учениця: <div class="ul">${esc(st.name)}</div></div><p class="cap">(прізвище, власне ім'я, по батькові (за наявності))</p>
+  <div class="f">Клас: <div class="ul" style="flex:0 0 22mm">${esc(s.cls)}</div> Форма здобуття освіти: <div class="ul">${esc(st.eduForm || s.eduForm)}</div></div>
+  <h4>I. Результати навчання</h4>
+  <table><thead><tr><th style="width:7mm">№</th><th>Навчальний предмет / інтегрований курс</th><th>І семестр</th><th>ІІ семестр</th><th>Річна</th></tr></thead><tbody>${resRows}</tbody></table>`;
+  if(s.showII){
+    const pz = st.pz || {};
+    out += `<h4>II. Характеристика особистісного зростання</h4>
+    <table><thead><tr><th>Характеристика</th>${PZC.map(c => `<th style="width:12mm">${esc(c)}</th>`).join('')}</tr></thead><tbody>
+    ${PZ.map((p,i) => `<tr><td>${esc(p)}</td>${PZC.map((c,j) => `<td class="b">${pz[i] === j ? '☒' : '☐'}</td>`).join('')}</tr>`).join('')}
+    <tr><td><b>Коментар класного керівника</b> <i>(за потреби)</i></td><td colspan="5">${esc(st.pzComment || '')}</td></tr></tbody></table>
+    <p class="fn">*Не відстежувалося — цю позначку ставлять у разі, якщо спостереження за цією характеристикою не здійснювалося (наприклад, в умовах дистанційного навчання або через тривалу відсутність учня / учениці).</p>`;
+  }
+  if(s.showIII){
+    let k = 0; const pr = st.prog || {};
+    const row = sb => `<tr><td class="n">${++k}</td><td style="width:40%">${esc(sb.name)}</td><td>${esc(pr[sb.id] || '')}</td></tr>`;
+    out += `<h4>III. Інформація про навчальний поступ</h4>
+    <table><thead><tr><th style="width:7mm">№</th><th>Навчальний предмет / інтегрований курс</th><th>Коментар учителя</th></tr></thead><tbody>
+    <tr class="h"><td colspan="3">Обов'язкові освітні компоненти</td></tr>${R.map(row).join('')}
+    ${O.length ? `<tr class="h"><td colspan="3">Вибіркові освітні компоненти (курси за вибором, факультативи)</td></tr>${O.map(row).join('')}` : ''}</tbody></table>`;
+  }
+  if(s.dpa){
+    const d = st.dpaRows || [];
+    out += `<h4>IV. Державна підсумкова атестація</h4>
+    <table><thead><tr><th style="width:7mm">№</th><th>Навчальний предмет</th><th style="width:35%">Результат ДПА</th></tr></thead><tbody>
+    ${[0,1,2].map(i => `<tr><td class="n">${i+1}</td><td>${esc((d[i]||{}).s || '')}&nbsp;</td><td>${esc((d[i]||{}).r || '')}</td></tr>`).join('')}</tbody></table>`;
+  }
+  const dec = st.dec || [];
+  const decTxt = dec.length ? DEC.filter((x,i) => dec.includes(i)).map(x => `<span class="ch">${esc(x)}</span>`).join('; ') : esc(DEC.join(' / '));
+  out += `<h4>V. Рішення педагогічної ради</h4>
+  <div>${decTxt}.</div>
+  <div class="f" style="margin:8pt 0">Протокол засідання педагогічної ради від <div class="ul" style="flex:0 0 26mm">${esc(s.protoDate)}</div> № <div class="ul" style="flex:0 0 16mm">${esc(s.protoNum)}</div></div>
+  <div class="sg"><div><b>Класний керівник</b><div class="sl" style="margin-top:16pt"><span>(підпис)</span><span>${esc(s.teacher) || '(Власне ім\'я ПРІЗВИЩЕ)'}</span></div></div><div><b>Керівник закладу освіти</b><div class="sl" style="margin-top:16pt"><span>(підпис)</span><span>${esc(s.director) || '(Власне ім\'я ПРІЗВИЩЕ)'}</span></div></div></div>
+  <p style="margin:8pt 0 0">З результатами навчання ознайомлені (батьки або інші законні представники):</p>
+  <div class="sl"><span>(підпис)</span><span>(Власне ім'я ПРІЗВИЩЕ)</span></div>
+</div>`;
+  return out;
+}
+function printDoc(list){
+  const css = $('#certcss').textContent;
+  const body = list.map((st,i) => `<section style="${i ? 'page-break-before:always;break-before:page' : ''}">${cert(st)}</section>`).join('');
+  return `<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><title>Свідоцтва досягнень ${esc(S.settings.cls)}</title>
+<style>@page{size:A5 portrait;margin:9mm}body{margin:0}thead{display:table-header-group}${css}
+@media screen{body{background:#ddd;padding:20px}section{background:#fff;width:148mm;margin:0 auto 20px;padding:9mm;box-sizing:border-box}}</style></head>
+<body>${body}</body></html>`;
+}
+
+/* ---------- render ---------- */
+const SET = ['school','founder','year','cls','eduForm','teacher','director','protoDate','protoNum'];
+const OPT = ['showII','showIII','dpa'];
+function renderSettings(){
+  SET.forEach(k => $('#'+k).value = S.settings[k] || '');
+  OPT.forEach(k => $('#'+k).checked = !!S.settings[k]);
+  $('#col').value = S.settings.col || 's1';
+}
+function renderSubjects(){
+  const row = s => `<div class="srow" data-s="${esc(s.id)}"><input value="${esc(s.name)}" data-sn aria-label="Назва предмета"><span class="note">${s.opt ? 'вибірковий' : 'обов\'язковий'}</span><button data-up aria-label="Вище">↑</button><button data-del aria-label="Видалити предмет">✕</button></div>`;
+  $('#subj').innerHTML = S.subjects.length ? S.subjects.map(row).join('') : '<p class="note">Предметів ще немає. Додайте їх або оберіть типовий перелік.</p>';
+}
+function renderChips(){
+  $('#chips').hidden = view !== 'stu';
+  $('#chips').innerHTML = S.students.map(st => { const [n,t] = progress(st); return `<button class="chip${st.id === cur ? ' on' : ''}${t && n === t ? ' full' : ''}" data-id="${esc(st.id)}">${esc(st.name || 'Без імені')} <b>${n}/${t}</b></button>`; }).join('');
+}
+function renderGrid(){
+  const c = S.settings.col, subs = S.subjects;
+  if(!S.students.length || !subs.length){ $('#grid').innerHTML = '<div class="empty">Додайте предмети та учнів.</div>'; return; }
+  $('#grid').innerHTML = `<table class="gt"><thead><tr><th>Учень / учениця</th>${subs.map(s => `<th>${esc(s.name)}</th>`).join('')}</tr></thead><tbody>${S.students.map(st => `<tr><td>${esc(st.name)}</td>${subs.map(s => { const v = ((st.g||{})[s.id]||{})[c] || ''; return `<td><input data-gs="${esc(st.id)}" data-gb="${esc(s.id)}" value="${esc(v)}" inputmode="numeric" maxlength="6" aria-label="${esc(st.name + ', ' + s.name)}"${isBad(v) ? ' class="bad"' : ''}></td>`; }).join('')}</tr>`).join('')}</tbody></table>`;
+}
+function renderEditor(){
+  const st = S.students.find(s => s.id === cur);
+  if(!st){ $('#ed').innerHTML = '<div class="empty">Додайте предмети та учнів, щоб почати.</div>'; renderPreview(); return; }
+  const s = S.settings, pz = st.pz || {}, pr = st.prog || {}, d = st.dpaRows || [], dec = st.dec || [];
+  const gRows = list => list.map(sb => { const g = (st.g||{})[sb.id] || {}; return `<tr><td>${esc(sb.name)}</td>${COLS.map(([c]) => `<td class="c"><input data-g="${esc(sb.id)}" data-c="${c}" value="${esc(g[c] || '')}" inputmode="numeric" maxlength="6" aria-label="${esc(sb.name)}"${isBad(g[c]) ? ' class="bad"' : ''}></td>`).join('')}</tr>`; }).join('');
+  $('#ed').innerHTML = `
+  <div class="ehead"><label>Учень / учениця<input id="stName" value="${esc(st.name)}"></label><label style="flex:0 1 200px">Форма здобуття освіти<input id="stForm" value="${esc(st.eduForm || '')}" placeholder="${esc(s.eduForm)}"></label>
+  <button id="prevSt" aria-label="Попередній учень">←</button><button id="nextSt" aria-label="Наступний учень">→</button><button id="delSt">Видалити</button></div>
+  <h3>I. Результати навчання</h3>
+  ${S.subjects.length ? `<div style="overflow-x:auto"><table class="tb"><thead><tr><th>Предмет</th>${COLS.map(([,n]) => `<th>${n}</th>`).join('')}</tr></thead><tbody>
+  ${req().length ? `<tr class="h"><td colspan="4">Обов'язкові освітні компоненти</td></tr>${gRows(req())}` : ''}
+  ${opt().length ? `<tr class="h"><td colspan="4">Вибіркові освітні компоненти</td></tr>${gRows(opt())}` : ''}</tbody></table></div>` : '<p class="note">Спершу додайте предмети класу.</p>'}
+  <div class="${s.showII ? '' : 'off'}"${s.showII ? '' : ' hidden'}>
+  <h3>II. Характеристика особистісного зростання</h3>
+  <p class="note">Для кожної характеристики оберіть одну позначку — узагальнення спостережень за рік.</p>
+  <div style="overflow-x:auto"><table class="tb"><thead><tr><th>Характеристика</th>${PZC.map(c => `<th class="pc">${esc(c)}</th>`).join('')}</tr></thead><tbody>
+  ${PZ.map((p,i) => `<tr><td>${esc(p)}</td>${PZC.map((c,j) => `<td class="c"><input type="radio" name="pz${i}" data-pz="${i}" value="${j}"${pz[i] === j ? ' checked' : ''} aria-label="${esc(c)}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <label style="margin-top:10px">Коментар класного керівника (за потреби)<textarea data-f="pzComment">${esc(st.pzComment || '')}</textarea></label>
+  </div>
+  <div${s.showIII ? '' : ' hidden'}>
+  <h3>III. Інформація про навчальний поступ</h3>
+  <p class="note">Одне-два короткі речення: значущі результати й орієнтир подальшого навчання. Натисніть слово, щоб додати його в поле, на якому стоїть курсор.</p>
+  <div class="words">${WORDS.map(w => `<button data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>
+  <table class="tb"><tbody>${S.subjects.map(sb => `<tr><td style="width:34%">${esc(sb.name)}</td><td><textarea data-pr="${esc(sb.id)}">${esc(pr[sb.id] || '')}</textarea></td></tr>`).join('')}</tbody></table>
+  </div>
+  <div${s.dpa ? '' : ' hidden'}>
+  <h3>IV. Державна підсумкова атестація</h3>
+  <table class="tb"><tbody>${[0,1,2].map(i => `<tr><td><input data-ds="${i}" value="${esc((d[i]||{}).s || '')}" placeholder="Навчальний предмет" style="width:100%"></td><td style="width:35%"><input data-dr="${i}" value="${esc((d[i]||{}).r || '')}" placeholder="Результат" style="width:100%"></td></tr>`).join('')}</tbody></table>
+  </div>
+  <h3>V. Рішення педагогічної ради</h3>
+  ${DEC.map((x,i) => `<label class="chk"><input type="checkbox" data-dec="${i}"${dec.includes(i) ? ' checked' : ''}><span>${esc(x)}</span></label>`).join('')}
+  <p class="note">Якщо нічого не позначено, у свідоцтві буде повний рядок із формулюваннями, щоб закреслити зайве від руки.</p>`;
+  renderPreview();
+}
+let pvT;
+function renderPreview(){ clearTimeout(pvT); pvT = setTimeout(() => { const st = S.students.find(s => s.id === cur) || {name:''}; $('#paper').innerHTML = cert(st); }, 150); }
+function renderView(){
+  $('#tabStu').classList.toggle('on', view === 'stu'); $('#tabGrid').classList.toggle('on', view === 'grid');
+  $('#stuView').hidden = view !== 'stu'; $('#gridView').hidden = view !== 'grid';
+  renderChips(); if(view === 'grid') renderGrid(); else renderEditor();
+}
+function renderAll(){ renderSettings(); renderSubjects(); if(!S.students.some(s => s.id === cur)) cur = S.students[0]?.id || null; renderView(); }
+
+/* ---------- events: settings & subjects ---------- */
+SET.forEach(k => $('#'+k).addEventListener('input', e => { S.settings[k] = e.target.value; saveSettings(); renderPreview(); }));
+OPT.forEach(k => $('#'+k).addEventListener('change', e => { S.settings[k] = e.target.checked; saveSettings(); renderView(); }));
+$('#col').addEventListener('change', e => { S.settings.col = e.target.value; saveSettings(); renderView(); });
+$('#tabStu').addEventListener('click', () => { view = 'stu'; renderView(); });
+$('#tabGrid').addEventListener('click', () => { view = 'grid'; renderView(); });
+
+function addSubject(name, isOpt){ S.subjects.push({id: uid('b'), name, opt: !!isOpt}); }
+function subjChanged(){ S.subjects.sort((a,b) => (a.opt - b.opt)); saveSettings(); renderSubjects(); renderView(); }
+$('#addReq').addEventListener('click', () => { addSubject('Новий предмет', false); subjChanged(); const i = $('#subj').querySelectorAll('[data-sn]'); const last = [...i].filter((x,k) => !S.subjects[k].opt).pop(); last && last.select(); });
+$('#addOpt').addEventListener('click', () => { addSubject('Курс за вибором', true); subjChanged(); });
+function preset(key, btn){
+  if(S.subjects.length && btn.dataset.sure !== '1'){ btn.dataset.sure = '1'; btn.textContent = 'Замінити поточний перелік?'; return; }
+  btn.dataset.sure = ''; btn.textContent = key === 'p56' ? 'Типовий 5–6 клас' : 'Типовий 7–9 клас';
+  S.subjects = []; PRE[key].forEach(([n,o]) => addSubject(n, o)); subjChanged(); status('Перелік додано — звірте його з навчальним планом');
+}
+$('#pre56').addEventListener('click', e => preset('p56', e.target));
+$('#pre79').addEventListener('click', e => preset('p79', e.target));
+$('#subj').addEventListener('input', e => { const r = e.target.closest('.srow'); if(!r || !e.target.hasAttribute('data-sn')) return; const s = S.subjects.find(x => x.id === r.dataset.s); s.name = e.target.value; saveSettings(); renderPreview(); });
+$('#subj').addEventListener('change', e => { if(e.target.hasAttribute('data-sn')) renderView(); });
+$('#subj').addEventListener('click', e => {
+  const r = e.target.closest('.srow'); if(!r) return; const i = S.subjects.findIndex(x => x.id === r.dataset.s);
+  if(e.target.hasAttribute('data-up') && i > 0 && S.subjects[i-1].opt === S.subjects[i].opt){ [S.subjects[i-1], S.subjects[i]] = [S.subjects[i], S.subjects[i-1]]; subjChanged(); }
+  if(e.target.hasAttribute('data-del')){
+    if(e.target.dataset.sure !== '1'){ e.target.dataset.sure = '1'; e.target.textContent = 'Так?'; return; }
+    S.subjects.splice(i, 1); subjChanged();
+  }
+});
+
+/* ---------- events: students ---------- */
+$('#addBtn').addEventListener('click', () => {
+  const names = $('#newNames').value.split('\n').map(x => x.trim()).filter(Boolean); if(!names.length) return;
+  let o = Date.now();
+  names.forEach(n => { const st = {id: uid('s'), order: o++, name: n, eduForm: '', g: {}, pz: {}, pzComment: '', prog: {}, dpaRows: [], dec: [0]}; S.students.push(st); saveStudent(st); });
+  $('#newNames').value = ''; cur = cur || S.students[0].id; renderView();
+});
+$('#chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if(!b) return; cur = b.dataset.id; renderChips(); renderEditor(); });
+const curSt = () => S.students.find(s => s.id === cur);
+let lastTa = null;
+$('#ed').addEventListener('focusin', e => { if(e.target.matches('textarea[data-pr]')) lastTa = e.target; });
+$('#ed').addEventListener('mousedown', e => { if(e.target.closest('.words')) e.preventDefault(); });
+$('#ed').addEventListener('input', e => {
+  const st = curSt(); if(!st) return; const t = e.target, ds = t.dataset;
+  if(ds.g){ gr(st, ds.g)[ds.c] = t.value.trim(); t.classList.toggle('bad', isBad(t.value)); renderChips(); }
+  else if(ds.f){ st[ds.f] = t.value; }
+  else if(ds.pr){ st.prog = st.prog || {}; st.prog[ds.pr] = t.value; }
+  else if(ds.ds !== undefined || ds.dr !== undefined){ st.dpaRows = st.dpaRows || []; const i = +(ds.ds ?? ds.dr); st.dpaRows[i] = st.dpaRows[i] || {}; st.dpaRows[i][ds.ds !== undefined ? 's' : 'r'] = t.value; }
+  else if(t.id === 'stName'){ st.name = t.value; renderChips(); }
+  else if(t.id === 'stForm'){ st.eduForm = t.value; }
+  else return;
+  saveStudent(st); renderPreview();
+});
+$('#ed').addEventListener('change', e => {
+  const st = curSt(); if(!st) return; const t = e.target;
+  if(t.dataset.pz !== undefined){ st.pz = st.pz || {}; st.pz[t.dataset.pz] = +t.value; }
+  else if(t.dataset.dec !== undefined){ const i = +t.dataset.dec; st.dec = (st.dec || []).filter(x => x !== i); if(t.checked) st.dec.push(i); }
+  else return;
+  saveStudent(st); renderPreview();
+});
+$('#ed').addEventListener('click', e => {
+  const st = curSt(); if(!st) return; const t = e.target, i = S.students.indexOf(st);
+  if(t.dataset.w){
+    const ta = lastTa && document.body.contains(lastTa) ? lastTa : $('#ed textarea[data-pr]'); if(!ta) return;
+    const v = ta.value, p = ta.selectionStart ?? v.length, add = t.dataset.w;
+    const pre = v.slice(0, p), sp = pre && !/\s$/.test(pre) ? ' ' : '';
+    ta.value = pre + sp + add + ' ' + v.slice(p); ta.focus(); const np = (pre + sp + add + ' ').length; ta.setSelectionRange(np, np);
+    st.prog = st.prog || {}; st.prog[ta.dataset.pr] = ta.value; saveStudent(st); renderPreview(); return;
+  }
+  if(t.id === 'prevSt' || t.id === 'nextSt'){ const n = S.students[i + (t.id === 'nextSt' ? 1 : -1)]; if(n){ cur = n.id; renderChips(); renderEditor(); } return; }
+  if(t.id === 'delSt'){
+    if(t.dataset.sure !== '1'){ t.dataset.sure = '1'; t.textContent = 'Точно видалити?'; return; }
+    S.students.splice(i, 1); lsSave(); if(db && base) db.doc(base + '/' + st.id).delete().catch(() => {});
+    cur = (S.students[i] || S.students[i-1] || {}).id || null; renderView();
+  }
+});
+$('#grid').addEventListener('input', e => {
+  const t = e.target; if(!t.dataset.gs) return; const st = S.students.find(s => s.id === t.dataset.gs); if(!st) return;
+  gr(st, t.dataset.gb)[S.settings.col] = t.value.trim(); t.classList.toggle('bad', isBad(t.value)); saveStudent(st);
+});
+$('#grid').addEventListener('keydown', e => {
+  if(e.key !== 'Enter' || !e.target.dataset.gs) return; e.preventDefault();
+  const inputs = [...$('#grid').querySelectorAll('input')], n = S.subjects.length, k = inputs.indexOf(e.target);
+  const nx = inputs[k + n] || inputs[(k % n) + 1]; nx && nx.focus();
+});
+$('#calcY').addEventListener('click', () => {
+  let n = 0;
+  S.students.forEach(st => { let ch = false; S.subjects.forEach(sb => {
+    const g = gr(st, sb.id); if(String(g.y || '').trim()) return;
+    const a = [g.s1, g.s2].map(x => String(x || '').trim()).filter(x => /^\d{1,2}$/.test(x)).map(Number);
+    if(!a.length) return; g.y = String(Math.round(a.reduce((p,q) => p + q, 0) / a.length)); n++; ch = true;
+  }); if(ch) saveStudent(st); });
+  renderView(); status(n ? 'Розраховано річних оцінок: ' + n : 'Порожніх річних оцінок із семестровими не знайдено');
+});
+
+/* ---------- print & files ---------- */
+let dl = null;
+async function save(filename, data){
+  if(inClaude){
+    dl = dl || await claude.use('downloads');
+    if(!dl){ status('Завантаження недоступне в цьому перегляді'); return; }
+    try{ await dl.save({filename, data}); status('Файл збережено: ' + filename); }
+    catch(err){ status(err && err.code === 'declined' ? 'Завантаження скасовано' : 'Не вдалося зберегти файл'); }
+    return;
+  }
+  const a = document.createElement('a'), url = URL.createObjectURL(new Blob([data], {type: filename.endsWith('.json') ? 'application/json' : 'text/html'}));
+  a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+  status('Файл збережено: ' + filename);
+}
+const fname = s => s.replace(/[^\p{L}\p{N} ._-]/gu, '').trim();
+function printList(list){
+  if(!list.length) return status('Спершу додайте учнів');
+  const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0';
+  document.body.appendChild(f);
+  f.onload = () => setTimeout(() => { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => f.remove(), 60000); }, 300);
+  f.srcdoc = printDoc(list);
+}
+if(!inClaude){ $('#prAll').hidden = false; $('#prOne').hidden = false; $('#dlAll').classList.remove('main'); }
+else $('#dlAll').classList.add('main');
+$('#prAll').addEventListener('click', () => printList(S.students));
+$('#prOne').addEventListener('click', () => { const st = curSt(); printList(st ? [st] : []); });
+$('#dlAll').addEventListener('click', () => { if(!S.students.length) return status('Спершу додайте учнів'); save(fname('Свідоцтва ' + (S.settings.cls || 'клас') + ' A5') + '.html', printDoc(S.students)); });
+$('#backup').addEventListener('click', () => save(fname('Свідоцтва 5-9 резервна копія ' + (S.settings.cls || '')) + '.json', JSON.stringify(S)));
+$('#restore').addEventListener('change', async e => {
+  const file = e.target.files[0]; if(!file) return;
+  try{
+    const v = JSON.parse(await file.text()); if(!v.settings || !Array.isArray(v.students) || !Array.isArray(v.subjects)) throw 0;
+    S = v; saveSettings(); S.students.forEach(saveStudent); cur = null; renderAll(); status('Дані відновлено з копії');
+  }catch(err){ status('Цей файл не схожий на резервну копію свідоцтв 5–9'); }
+  e.target.value = '';
+});
+
+/* ---------- start ---------- */
+lsLoad(); renderAll(); status('Дані зберігаються в цьому браузері — час від часу робіть резервну копію');
+if(inClaude) (async () => {
+  try{
+    const d = await claude.use('db'), u = await claude.use('user'); if(!d || !u) return;
+    const id = await u.id(); if(!id) return;
+    const path = 'data/users/' + id;
+    const tm = setTimeout(() => status('Обліковий запис не відповідає — працюємо з даними браузера'), 10000);
+    const snap = await d.collection(path).get(); clearTimeout(tm);
+    let set = null; const st = [];
+    snap.docs.forEach(x => { const v = x.data(); if(v && v.kind === 'settings') set = v.v; else if(v && v.kind === 'student' && v.v) st.push(v.v); });
+    db = d; base = path;
+    if(set || st.length){
+      S = {settings: Object.assign({}, S.settings, (set || {}).settings || {}), subjects: (set || {}).subjects || [], students: st.sort((a,b) => (a.order||0) - (b.order||0))};
+      lsSave(); renderAll();
+    } else if((S.students.length || S.subjects.length) && !(snap.metadata && snap.metadata.fromCache)){ saveSettings(); S.students.forEach(saveStudent); }
+    status('Дані зберігаються у вашому обліковому записі — їх бачите лише ви');
+  }catch(err){ status('Дані зберігаються в цьому браузері — робіть резервну копію'); }
+})();
+}
+</script>
+</body>
+</html>
